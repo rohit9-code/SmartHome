@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HomeOS — Smart Home</title><link rel="stylesheet" href="/static/style.css"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><link rel="stylesheet" href="/static/color.css"><script src="/static/theme.js"></script></head><body><div class="layout"><aside class="sidebar"><div class="brand"><span class="logo">⌂</span><div><b>HomeOS</b><small>SMART LIVING</small></div></div><p class="side-title">WORKSPACE</p><a class="nav active" href="#overview">▦　Overview</a><a class="nav" href="#scenes">✦　Scenes</a><a class="nav" href="#devices">◈　Devices</a><a class="nav" href="#analytics">▥　Energy analytics</a><a class="nav" href="#automation">⌘　Automation</a><a class="nav" href="#activity">◷　Activity</a><div class="side-status"><i></i> Simulator online</div></aside><main class="main">
+<header class="header"><div><span class="eyebrow">YOUR CONNECTED HOME</span><h1>Good day 👋</h1><p>Your home at a glance. Control devices and monitor energy usage.</p></div><div class="filters"><button class="outline" id="themeBtn" type="button">◐ Theme</button><span id="signedIn"></span><button class="outline" id="logoutBtn">Sign out</button><button class="outline" id="resetBtn">↻ Reset simulation</button></div></header>
+<section class="color-hero" aria-label="Home overview">
+<div class="hero-copy"><span class="hero-kicker"><i></i> HOMEOS STUDIO</span><h2>Your home, in colour.</h2><p>Set the mood, create a scene and keep an eye on your energy.</p><a href="#scenes" class="hero-link">Explore scenes <span>↗</span></a></div>
+<svg class="hero-art" viewBox="0 0 340 205" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="roof" x2="1" y2="1"><stop stop-color="#ffa6c8"/><stop offset="1" stop-color="#e466a3"/></linearGradient>
+<linearGradient id="wall" x2="1" y2="1"><stop stop-color="#fff1ca"/><stop offset="1" stop-color="#ffcb88"/></linearGradient>
+<linearGradient id="side" x2="1" y2="1"><stop stop-color="#ec9d8e"/><stop offset="1" stop-color="#cf759d"/></linearGradient>
+</defs>
+<ellipse cx="177" cy="177" rx="136" ry="21" fill="#30267d" opacity=".23"/>
+<path d="M72 149 174 117 284 151 180 190Z" fill="#a3a0ff" opacity=".65"/>
+<path d="M107 87 185 108 185 170 107 147Z" fill="url(#wall)"/>
+<path d="M185 108 250 78 250 140 185 170Z" fill="url(#side)"/>
+<path d="M99 89 150 45 193 103 185 113Z" fill="#ffd4d7"/>
+<path d="M150 45 210 22 261 76 193 107Z" fill="url(#roof)"/>
+<path d="M99 89 150 45 193 103 185 109 150 56 107 96Z" fill="#ed79aa"/>
+<path d="M124 106 144 111 144 132 124 126Z" fill="#9f70c9" stroke="#fff2d7" stroke-width="3"/>
+<path d="M134 109 134 129 M124 116 144 121" stroke="#ffe2a7" stroke-width="2"/>
+<path d="M155 117 174 122 174 166 155 160Z" fill="#a065a1" stroke="#f6ae98" stroke-width="3"/>
+<circle cx="169" cy="143" r="2" fill="#ffe4a3"/>
+<path d="M205 115 226 106 226 128 205 138Z" fill="#ffdc8d" stroke="#c1769b" stroke-width="3"/>
+<path d="M216 110 216 133" stroke="#d2879c" stroke-width="2"/>
+<path d="M83 154 83 125" stroke="#76539c" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="83" cy="117" rx="13" ry="22" fill="#75dec1"/>
+<ellipse cx="76" cy="129" rx="10" ry="13" fill="#4fbda8"/>
+<path d="M270 151 270 132" stroke="#76539c" stroke-width="4"/>
+<ellipse cx="270" cy="127" rx="11" ry="17" fill="#82dfbd"/>
+<g fill="#ffe3a1"><path d="m67 50 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><path d="m272 37 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><circle cx="91" cy="37" r="3"/><circle cx="296" cy="88" r="3"/></g>
+</svg>
+</section>
+<section class="stats" id="overview"><article class="stat"><span class="stat-icon purple">⌂</span><div><small>Connected devices</small><b id="deviceCount">—</b><em>Across your home</em></div></article><article class="stat"><span class="stat-icon green">ϟ</span><div><small>Active devices</small><b id="activeCount">—</b><em>Currently switched on</em></div></article><article class="stat"><span class="stat-icon orange">◉</span><div><small>Live power load</small><b id="powerUsage">—</b><em>Estimated demand</em></div></article><article class="stat"><span class="stat-icon blue">☼</span><div><small>Temperature</small><b id="temperatureStat">—</b><em>Simulated sensor</em></div></article></section>
+<section class="panel scenes-panel" id="scenes"><div class="section-head"><div><span class="eyebrow">PHASE 5 · MOOD CONTROL</span><h2>Home scenes</h2><p class="sub">Apply a preset or create your own combination of devices.</p></div><button class="primary" id="newScene" hidden>+ Create scene</button></div><div id="sceneGrid" class="scene-grid"></div><form id="sceneForm" hidden><h3>Create a scene</h3><label>Scene name <input id="sceneName" required maxlength="60"></label><label>Description <input id="sceneDescription" maxlength="140"></label><label>Colour <select id="sceneColor"><option value="violet">Violet</option><option value="amber">Amber</option><option value="teal">Teal</option><option value="blue">Blue</option><option value="rose">Rose</option></select></label><div id="sceneDevices" class="scene-inputs"></div><button class="primary">Save scene</button> <button class="outline" type="button" id="cancelScene">Cancel</button></form><p id="sceneMessage" role="status"></p></section>
+<section class="section" id="devices"><div class="section-head"><div><span class="eyebrow">CONTROL CENTER</span><h2>Your devices</h2></div><div class="filters"><select id="roomFilter"><option value="all">All rooms</option></select><select id="statusFilter"><option value="all">All statuses</option><option value="on">On</option><option value="off">Off</option></select></div></div><div class="device-grid" id="deviceGrid"></div></section>
+<section class="panel analytics" id="analytics"><div class="section-head"><div><span class="eyebrow">ENERGY INTELLIGENCE</span><h2>Energy consumption</h2><p class="sub">Estimated usage from device wattage and recorded ON time.</p></div><div class="filters"><select id="period"><option value="day">Today</option><option value="week" selected>Last 7 days</option><option value="month">This month</option></select><button class="primary" id="exportBtn">↓ Export CSV</button></div></div><div class="energy-summary"><div><small>Estimated total</small><b id="totalKwh">0 kWh</b></div><div><small>Estimated electricity cost</small><b id="totalCost">₹0.00</b></div><div><small>Highest consuming device</small><b id="topDevice">—</b></div><div><small>Current live load</small><b id="liveLoad">0 W</b></div></div><div class="chart-wrap"><canvas id="energyChart"></canvas></div><div class="subhead">Room-wise consumption</div><div class="room-grid" id="roomUsage"></div><div class="subhead">Device-wise consumption</div><div class="usage-list" id="usageList"></div></section>
+<section class="panel" id="routine-builder">
+<div class="section-head"><div><span class="eyebrow">PHASE 3</span><h2>Intelligent routines</h2><p class="sub">Schedule devices or create IF/THEN rules using simulated sensors.</p></div><span class="badge">AUTOMATION</span></div>
+<form id="routineForm">
+<label>Routine name <input id="routineName" required maxlength="120" placeholder="Evening lighting"></label>
+<div class="routine-row"><label>Trigger <select id="routineMode"><option value="conditions">IF sensor conditions</option><option value="schedule">Daily schedule</option></select></label>
+<label id="timeField" hidden>Local time <input id="routineTime" type="time" value="19:00"></label></div>
+<div id="conditionFields">
+<label>Match <select id="routineMatch"><option value="all">All conditions (AND)</option><option value="any">Any condition (OR)</option></select></label>
+<div id="conditionRows"></div><button type="button" class="outline" id="addCondition">+ Add condition</button>
+<button type="button" class="outline" id="coolPreset">Temperature cooling preset</button>
+</div>
+<div class="routine-row"><label>THEN device <select id="routineDevice" required></select></label>
+<label>Action <select id="routineAction"><option value="true">Turn on</option><option value="false">Turn off</option></select></label></div>
+<button class="primary" type="submit">Save routine</button> <button class="outline" type="button" id="cancelEdit" hidden>Cancel edit</button>
+<p id="routineMessage" role="status"></p>
+</form>
+<h3>Saved routines</h3><div id="routineList"></div>
+<p class="sub">Schedules use server local time. Sensor routines run when their conditions become true. Avoid conflicting routines targeting the same device.</p>
+</section>
+
+<section class="two-col"><div class="panel" id="automation"><div class="section-head"><div><span class="eyebrow">SMART ROUTINES</span><h2>Automation rules</h2></div><span class="badge">RULE ENGINE</span></div><label class="rule"><span><b>Motion-based lighting</b><small>Lights on when motion + darkness</small></span><input id="autoLights" type="checkbox"></label><label class="rule"><span><b>Temperature control</b><small>AC on at 28°C or above</small></span><input id="tempControl" type="checkbox"></label><label class="rule"><span><b>Security mode</b><small>Alarm follows motion detection</small></span><input id="securityMode" type="checkbox"></label></div>
+<div class="panel" id="sensors"><div class="section-head"><div><span class="eyebrow">ENVIRONMENT</span><h2>Sensor simulator</h2></div><span class="badge">INPUTS</span></div><label class="range-label">Temperature <b id="tempValue">24°C</b></label><input id="temperature" type="range" min="10" max="40" value="24"><div class="range-scale"><span>10°C</span><span>40°C</span></div><label class="check"><span>Motion detected</span><input id="motion" type="checkbox"></label><label class="check"><span>It's dark</span><input id="dark" type="checkbox" checked></label><button class="primary" id="applySensors">Apply sensor values</button></div></section>
+<section class="panel tariff-panel"><div><span class="eyebrow">BILL ESTIMATOR</span><h2>Electricity tariff</h2><p class="sub">Set your approximate electricity price per kWh.</p></div><div class="tariff-controls"><label>₹ <input id="tariff" type="number" min="0.1" max="1000" step="0.1" value="8"></label><span>per kWh</span><button class="primary" id="saveTariff">Save tariff</button></div></section>
+<section class="panel"><div class="section-head"><div><span class="eyebrow">ENERGY COACH</span><h2>Saving recommendations</h2></div><span class="badge">INSIGHTS</span></div><div id="recommendations" class="recommendations"></div></section>
+<section class="panel activity" id="activity"><div class="section-head"><div><span class="eyebrow">AUDIT TRAIL</span><h2>Activity history</h2></div><select id="eventPeriod"><option value="day">Today</option><option value="week">Last 7 days</option><option value="month">This month</option></select></div><div id="eventList"></div></section><section class="panel" id="securityPanel" hidden><span class="eyebrow">ADMINISTRATION</span><h2>Users and security audit</h2><form id="userForm"><div class="routine-row"><label>Username <input id="newUsername" required minlength="3" maxlength="32"></label><label>Password <input id="newPassword" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label><label>Role <select id="newRole"><option value="user">User</option><option value="admin">Admin</option></select></label><button class="primary">Create user</button></div></form><p id="securityMessage" role="status"></p><div id="userList"></div><h3>Recent security audit</h3><div id="securityAudit"></div></section><footer>HomeOS v5.0 · Virtual devices only · Energy and bill figures are estimates, not utility-meter readings.</footer></main></div><script src="/static/app.js"></script><script src="/static/routines.js"></script><script src="/static/security.js"></script><script src="/static/scenes.js"></script></body></html>
+
+
+
