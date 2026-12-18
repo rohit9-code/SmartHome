@@ -9,8 +9,26 @@ def install(app, security, static):
     user_reads={"/api/state","/api/analytics","/api/recommendations","/api/settings",
                 "/api/events","/api/analytics/export","/api/automations","/api/scenes"}
     @app.middleware("http")
-    async def protect(request:Request, call_next):
-        hosts = {h.strip().lower() for h in os.environ.get("HOMEOS_ALLOWED_HOSTS","localhost,127.0.0.1,::1").split(",")}
+    async def protect(request: Request, call_next):
+
+        hosts = {
+            "localhost",
+            "127.0.0.1",
+            "::1",
+            "smarthome-6c1s.onrender.com"
+        }
+
+        if request.url.hostname not in hosts:
+            return JSONResponse(
+                {"detail": "Host not allowed"},
+                status_code=400
+            )
+
+        path = request.url.path
+        user = security.current(request)
+        request.state.user = user
+        request.state.actor = user["username"] if user else "anonymous"
+        
         if request.url.hostname not in hosts:
             return JSONResponse({"detail":"Host not allowed"},status_code=400)
         path=request.url.path
